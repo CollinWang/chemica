@@ -1,0 +1,440 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142042"><title>化学奇境 · CHEMICA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f8;color:#1b2b48;font:15px/1.6 "Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--line:#dce5ef;--green:#00796d;--muted:#586b87;--mint:#62f5cf}
+button,input,select{color:inherit;font:inherit}button,select{padding:9px 14px;background:white;border:1px solid var(--line);font-weight:650;border-radius:11px;cursor:pointer;touch-action:manipulation;transition:background .2s,transform .15s}button:hover{background:#eef8ff}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #f9bc46}button:disabled{cursor:default;opacity:.43}svg{vertical-align:middle}button svg.icon{margin-right:6px}.row,header>div,nav,.brand,#right,.tools,.mode,.cost{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.fill{flex:1}small,.mute{color:var(--muted)}small{font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.4;margin:16px 0 8px}h2{font-size:18px}h3{font-size:16px}.plain,nav button{background:none;border:0;color:var(--muted)}button.on{color:var(--green);background:#d9f8ef;border-color:#84e4ce}.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#00665f}
+header{background:white;border-bottom:1px solid var(--line)}header>div,main{max-width:1490px;padding:0 3vw;margin:auto}header>div{min-height:76px;gap:3vw}.brand{font-weight:850;font-size:21px;letter-spacing:.7px;line-height:1.25;white-space:nowrap}.brand small{display:block;font:bold 11px Arial;letter-spacing:2px;color:var(--green);margin-top:3px}nav{gap:4px}#right{margin-left:auto;gap:5px}.sq{padding:10px;line-height:1}.sq svg.icon{margin:0}main{padding-top:22px;padding-bottom:25px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,26vw,385px);gap:18px}
+.stage,aside,.rack{border-radius:22px;overflow:hidden;box-shadow:0 5px 17px #233e6609}.stage{position:relative;isolation:isolate;display:flex;flex-direction:column;color:white;background:radial-gradient(ellipse at 45% 65%,#254b79,transparent 65%),linear-gradient(118deg,#101832,#172951 65%,#251f50);min-height:432px}
+.stage:before{position:absolute;inset:0;content:"";background-image:linear-gradient(#bce0ff0b 1px,transparent 1px),linear-gradient(90deg,#bce0ff0b 1px,transparent 1px);background-size:32px 32px;z-index:-1}.top{padding:17px 18px 0;z-index:1}.stage button{font-size:14px;background:#aac9ff0b;color:#edf6ff;border-color:#aacaff40}.stage button:hover{background:#91baff21}.mode{background:#090e278a;padding:4px;gap:1px;border-radius:13px}.mode button{border:0;border-radius:9px;padding:6px 14px;background:none}.stage .on{background:var(--mint);color:#073435}.stage .sq{padding:9px}
+#scene{display:flex;flex:1;position:relative;min-height:clamp(315px,41vh,485px);padding:0 4%;align-items:stretch}#scene:before{content:"";position:absolute;inset:70% 0 0;border-top:1px solid #96dcff40;background:linear-gradient(#7ea6e83b,#12254866),repeating-linear-gradient(105deg,#cbf6ff0b 0 1px,transparent 1px 92px)}#scene button{position:relative;width:33.333%;padding:0 0 12px;border:none;min-width:0;background:none;display:flex;flex-direction:column;justify-content:end;align-items:center;flex:1}.glass{position:absolute;top:0;left:0;width:100%;height:calc(100% - 65px);overflow:visible;pointer-events:none;transform-origin:bottom}.zoom .active .glass{transform:scale(1.14)}.cupname{padding:3px 16px;border-radius:9px;background:#19294a;border:1px solid #839fc578;color:white;font-size:15px;z-index:1}#scene button:hover .cupname,#scene .active .cupname{background:var(--mint);border-color:var(--mint);color:#0a2e41}.brief{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:98%;font-size:13px;margin-top:5px;color:#d7e8ff}.reading{background:#09122eab;min-height:64px;padding:13px 21px;border-top:1px solid #97befd38;font-size:14px;gap:15px}.reading b{color:var(--mint);white-space:nowrap}.reading b:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;box-shadow:0 0 10px;border-radius:50%;margin-right:8px;vertical-align:2px}
+aside,.rack,dialog{background:white;border:1px solid var(--line)}aside{display:flex;flex-direction:column;justify-content:space-between;padding:21px;gap:12px}.tag{font-size:14px;font-weight:bold;color:var(--green)}.tag b{font:bold 14px Arial;padding:6px 9px;border-radius:8px;background:#d5f9ef;margin-right:6px}aside p{color:#415676;line-height:1.75}.checks{display:grid;gap:8px;margin:18px 0 6px}.tick{font-size:14px}.tick i{width:18px;height:18px;border-radius:50%;border:2px solid #ccd8e6;font:700 14px/14px Arial;text-align:center}.done{color:var(--green)}.done i{background:#008c79;color:white;border-color:#008c79}.meter{height:6px;background:#eaf0f7;border-radius:5px;overflow:hidden;margin:9px 0 17px}.meter div{height:100%;background:#ffb834}.cost{display:inline-flex;gap:4px;font-weight:bold;font-size:14px;color:#835205}.cost:before{content:"";width:10px;height:10px;border-radius:50%;background:#ffdb63;border:2px solid #eea321;box-shadow:inset 1px 1px #ffeeb1}
+.rack{margin-top:18px;padding:18px 21px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:22px}.rack>div+div{padding-left:22px;border-left:1px solid var(--line)}#dose{gap:4px}#dose button{padding:3px 10px;font-size:14px;border-radius:7px}#items,#tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:9px;margin-top:12px}#items button{position:relative;padding:7px 4px 8px;font-size:14px;background:linear-gradient(#f1f6fc,#fcfdff);border-radius:15px}#items button:hover{transform:translateY(-2px);border-color:#21b69c}#items svg{display:block;margin:auto;filter:drop-shadow(0 4px 3px #152e5a23)}#items .cost{position:absolute;top:4px;right:7px;font-size:12px}#tools{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}#tools button{padding:10px 4px;min-height:47px;font-size:14px}#tools svg{color:#45689a}#tools small{margin-left:6px;font:13px Arial}footer{color:#617491;padding-top:14px;font-size:13px}
+dialog{border-radius:22px;padding:24px;color:inherit;width:min(92vw,690px);max-height:90dvh;box-shadow:0 20px 85px #00153447}dialog::backdrop{background:#06162ea3;backdrop-filter:blur(5px)}dialog h2{font-size:22px}dialog p{line-height:1.8;margin:14px 0}dialog h3{margin:17px 0 8px}.maps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.maps button{padding:9px 2px;font-size:13px}.maps b{display:block;font:bold 17px/1.65 Arial}.card{background:#f2f6fc;border-radius:12px;padding:12px 15px;margin:10px 0}.card b{color:var(--green)}.card small{display:block}select{max-width:100%;padding:6px 10px;font-size:14px}#note{position:fixed;pointer-events:none;z-index:9;bottom:30px;left:50%;transform:translateX(-50%);max-width:94%;width:max-content;padding:12px 22px;border-radius:14px;color:white;background:#13243f;box-shadow:0 5px 20px #061c3433}.paper{position:absolute;top:20%;left:50%;transform:translateX(-50%) rotate(-6deg);background:#fff6d4;box-shadow:0 6px 18px #00122250;color:#263185;padding:16px 32px;letter-spacing:6px;font:bold 28px monospace}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%,80%{opacity:1}100%{transform:translateY(var(--dy));opacity:0}}@keyframes swirl{from{transform:translateX(-22px) rotate(-9deg)}to{transform:translateX(22px) rotate(9deg)}}@keyframes fade{from{opacity:1}to{opacity:0}}@keyframes grow{from{transform:scaleY(.08)}to{transform:scaleY(1)}}.grow{animation:grow .55s ease-out;transform-origin:bottom;transform-box:fill-box}.fade{animation:fade 1.4s forwards}.stir{transform-origin:center;animation:swirl .22s alternate 5}.rise{animation:rise var(--dur,1.5s) linear var(--delay,0s) infinite}.drop{animation:rise .45s linear reverse both}
+@media(prefers-reduced-motion:reduce){.rise,.grow,.stir,.drop{animation:none}}
+@media(max-width:1130px){header>div,main{padding-left:14px;padding-right:14px}header>div{gap:12px}header button{padding:8px}#right span{display:none}#right svg.icon{margin:0}.layout{gap:12px}.rack{margin-top:12px}aside{padding:16px}#items{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}.top{padding:12px 12px 0}}
+@media(max-width:880px){.layout{display:flex;flex-direction:column}aside{order:-1;display:grid;grid-template-columns:1fr 220px}h1{font-size:20px;margin:6px 0}.checks{margin:8px 0}.stage{min-height:365px}#scene{min-height:276px}.rack{display:block;padding:14px}.rack>div+div{padding:14px 0 0;border:none}header>div{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:4px}.brand{font-size:18px}nav{order:3;width:100%;justify-content:space-evenly}nav button{font-size:14px;padding:7px 10px}#bottom{margin:auto 0}#tools{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}}
+@media(max-width:570px){header>div,main{padding-left:8px;padding-right:8px}main{padding-top:10px}aside{display:block;padding:12px 14px}aside p{font-size:14px}.checks{display:flex;flex-wrap:wrap}.tick{font-size:13px}.meter{margin:4px 0 7px}aside button{font-size:14px;padding:6px 10px}.stage{min-height:286px}#scene{min-height:201px;padding:0}.cupname{font-size:13px;padding:1px 9px}.brief{font-size:11px}.glass{height:calc(100% - 52px)}.top button,.mode button,.stage .sq{font-size:12px;padding:6px}.top,.top .row{gap:3px}.reading{padding:8px 12px;gap:8px;font-size:12px;min-height:44px}#right{gap:2px}nav button{font-size:13px}nav .icon{display:none}#items{gap:5px;grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}#items svg{height:54px}#items button{font-size:13px}#items .cost{right:3px}#dose button{padding:4px 8px}.rack h2{font-size:16px}small{font-size:12px}.maps{grid-template-columns:repeat(3,1fr)}dialog{padding:15px}.brand small{font-size:10px}footer span+span{display:none}}
+</style></head><body>
+<header><div><div class="brand"><svg width="43" height="46" viewBox="0 0 44 46"><rect y="2" width="44" height="42" rx="14" fill="#112349"/><path d="M16 10H28M18 10V20L10 33Q9 36 14 36H30Q35 36 34 33L26 20V10" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path fill="#45f1c8" d="M17 25Q21 23 27 26L32 34H12Z"/><circle cx="20" cy="29" r="1.5" fill="#143657"/><circle cx="23" cy="20" r="2" fill="#45f1c8"/><circle cx="33" cy="14" r="2.5" fill="#ffbf44"/></svg><div>化学奇境<small>CHEMICA</small></div></div><nav id="nav"></nav><div id="right"></div></div></header>
+<main><div class="layout"><section class="stage"><div class="top row between"><div class="mode" id="mode"></div><div class="row" id="controls"></div></div><div id="scene"></div><div class="reading row"><b>实时观察</b><span id="read" aria-live="polite"></span></div></section><aside><div id="task"></div><div id="bottom"></div></aside></div>
+<section class="rack"><div><div class="row between"><h2 id="shelf">材料架</h2><div class="row" id="dose"></div></div><div id="items"></div></div><div><div class="row between"><h2>实验工具</h2><small>仅首次使用计费</small></div><div id="tools"></div></div></section>
+<footer class="row between"><span>教学模拟 · 用量与时间均为示意，请勿自行混合真实试剂。</span><span>CHEMICA &nbsp; / &nbsp; 1.0</span></footer></main>
+<dialog id="modal"></dialog><div hidden id="note" role="status"></div>
+<script>
+'use strict'
+const ABC='ABC',chapters=['消失的颗粒','颜色的秘密','看不见的力量','水下的雪','浮沉与晶体','研究站任务']
+const mat={},tool={}
+for(let row of 'w 清水 Water 38bdfa 1,s 食盐 Salt ffffff 1,p 细沙 Sand f3ad4a 1,u 白糖 Sugar fff7dc 1,k 紫甘蓝汁 Cabbage 995bff 2,a 食醋 Vinegar f87589 2,b 小苏打液 Bicarbonate 30dcb1 2,l 柠檬汁 Lemon ffd858 3,q 洗涤剂 Detergent 8adf39 2,r 碳酸钠液 Na₂CO₃ 25c3e2 2,c 氯化钙液 CaCl₂ 689bfa 2,i 碘液 Iodine c56c1d 3,t 淀粉液 Starch e4ecfa 2,o 植物油 Oil ffaa10 2,h 红色糖浆 Syrup f92d6a 3,f 蓝色糖水 Syrup 5258ed 2,d 蓝色素 Dye 0075fe 1,e 红色素 Dye ff275b 1,z 试验球 Bead ff4655 2,m 蓝晶盐 CuSO₄ 0daaff 3,v 姜黄液 Turmeric ffb635 2'.split(',')){
+ let [k,name,en,col,cost]=row.split(' ');mat[k]={name,en,col:'#'+col,cost:+cost}}
+for(let row of 'stir 搅拌 2,wait 静置 0,ev 蒸发 3,filter 过滤 4,heat 加热 4,cool 冷却 2,paper 显影 2,bag 接气球 4,lift 接活塞 5,oil 分液 3,dist 蒸馏 5,clear 清空 0,pour 转移 1'.split(',')){
+ let [k,name,cost]=row.split(' ');tool[k]={name,cost:+cost}}
+const keys=Object.keys(mat),unknown={7:['wab'],19:['ccw'],20:['wta'],26:['wab','tcS']}
+const levels=[['自由实验','选一个杯子，添加材料。试试只改变一个条件，再比较三杯的变化。',keys.join(''),Object.keys(tool).join(' '),0,'','',''],
+...`消失的白色粉末|让 A 杯里的 2 份盐完全溶解。再观察同样的方法对 B 杯的沙子有没有用。|wosp|stir wait|10|观察一下杯底。|一份水能容纳的盐有限。|A 杯加 2 份水，再搅拌或静置。|盐粒消失了，盐依然留在水里。沙粒却会沉到杯底。 · Dissolve 溶解
+哪一杯更快|A、B 各有 3 份水和 3 份糖。只处理一杯，让它先完全溶解。||stir wait|5|两杯的起点一样。|静置让两杯同时变化。|只搅拌一杯。|搅拌加快溶解。起始水量和糖量相同，比较才有意义。 · Control 对照
+装不下了|在 A 杯 3 份水里溶入尽可能多的盐，最后恰好留下 1 份盐粒。|su|stir wait|9|逐份增加食盐。|观察溶入的量何时停止增加。|加 4 份盐，再搅拌。|在一定温度下，一定量的水能溶解的盐有上限。 · Saturation 饱和
+找回消失的盐|A 杯有 3 份水和已溶的盐。留下 2 份干燥盐晶。|w|filter ev wait|12|滤纸能拦住溶解的盐吗？|让水离开。|连续蒸发三次。|溶解的盐会通过滤纸，水蒸发后盐重新析出。 · Evaporation 蒸发
+沙漠中的宝藏|分开 A 杯的沙和盐。沙留在滤纸上，盐晶留在杯里。|wo|stir wait filter ev|16|利用两种颗粒与水相处的差异。|过滤前先溶解盐。|加 2 份水，搅拌，过滤，再蒸发两次。|先溶解，再过滤，最后蒸发。顺序很重要。 · Separation 分离
+紫色的秘密|让 A、B 两杯紫甘蓝汁，一杯呈玫瑰红，另一杯呈蓝绿色。|wabl|stir|8|给两杯加不同的液体。|比较食醋与小苏打液。|一杯加醋，另一杯加小苏打液。|紫甘蓝汁能反映酸碱性。红色提示酸性，蓝绿色提示碱性。 · Indicator 指示剂
+三瓶透明液体|鉴别水、食醋和小苏打液。至少检测两杯，再给三杯贴标签。|k||6|利用上关的发现。|水呈紫蓝，醋呈玫瑰红，小苏打液呈蓝绿。|两杯各加一份紫甘蓝汁，最后一杯用排除法。|一次有效检测可以排除多个可能。 · Elimination 排除法
+找回原来的颜色|A 杯呈玫瑰红。调整用量，让它回到 B 杯的紫蓝色范围。|balw|stir|9|稀释与改变酸碱性不同。|每次只加一份。|A 杯加 2 份小苏打液。|指示剂只能给出大概的酸碱范围。 · Acidity 酸性
+隐形的信件|纸上藏着淀粉写的字。选一种液体，刷在纸上让文字显现。|wikt|paper|8|有些物质相遇才显色。|试试淀粉液和碘液。|用空杯取碘液，再点显影。|碘液遇淀粉显蓝黑色，纸上的痕迹就出现了。 · Starch 淀粉
+彩虹密码|三杯都含紫甘蓝汁。按 A 玫瑰红、B 紫蓝、C 蓝绿排列。B 必须先变色再恢复。|ablw|stir|12|中间一杯也要操作。|比较等份的两种液体。|A 加醋，B 先加醋再加小苏打液，C 加小苏打液。|相同的颜色可能来自不同的过程。 · Evidence 证据
+神秘的气泡|找到一对液体，在同一杯生成至少 2 格气体。|wabkl|stir wait|10|回想恢复紫色时的现象。|让酸遇到小苏打。|混合食醋和小苏打液。|食醋中的酸与小苏打反应，产生二氧化碳。 · Carbon dioxide 二氧化碳
+不许用嘴吹|用反应给气球充气到 4 格。跑掉的气体收不回来。|ablw|bag wait|16|先接住气体。|装置连接前的气体会逸散。|先接气球，再加各 2 份醋与小苏打液。|气体也占空间，气球使它可见。 · Gas 气体
+更多还是更少|A、B 各有 2 份醋。让两杯都产气 4 格，但 B 多用 1 份小苏打液。|bw|stir|13|有一种材料已经固定。|看看第 3 份的效果。|A 加 2 份小苏打液，B 加 3 份。|一种反应物耗尽，多加另一种也不会继续产气。 · Reactant 反应物
+泡沫不能溢出|让 A 杯泡沫峰值达到 80～90 格。任一杯超出 100 格就要重开。|qabwl|stir wait|40|试着留住气泡。|反应前加入洗涤剂，改变单次加入量。|先加 1 份洗涤剂、2 份食醋，再一次加 2 份小苏打液。|洗涤剂让气泡更持久。泡沫高度还与液体体积和加入速度有关。 · Foam 泡沫
+升降平台|让活塞恰好升到第 6 格，多一格或少一格都不行。|ablq|bag lift|20|先接装置。|观察每次产气后的上升量。|接活塞，加入各 3 份食醋和小苏打液。|反应产生的气体能推动活塞做功。 · Piston 活塞
+透明变牛奶|混合两种透明液体，得到至少 1 份白色沉淀。|wcra|stir wait|8|对比不同组合。|观察是否出现新的固体。|同杯加入氯化钙液与碳酸钠液。|钙离子和碳酸根离子结合形成难溶的碳酸钙。 · Precipitate 沉淀
+水下的雪|制出 2 份白色沉淀，等它们沉降后用滤纸全部收集。|wcr|stir wait filter|15|颗粒可以慢慢沉降。|先观察杯底再过滤。|两种试剂各 2 份，静置、过滤。|沉降和过滤都能把悬浮颗粒与水分开。 · Settling 沉降
+被污染的水|从 A 杯分出油与沙，保留 3 份水和已溶的盐。||filter oil ev wait|12|油、沙、盐在哪里？|滤纸不能分开两种液体。|先分液取油，再过滤除沙。|看起来清澈的水里仍可能含有溶解的物质。 · Filtration 过滤
+谁是冒牌货|两杯氯化钙液中混入一杯水。通过至少两次检测找出它。|rw|wait|9|寻找能产生沉淀的试剂。|水遇碳酸钠液没有白色沉淀。|每杯加碳酸钠液再贴标签。|没有明显变化也可以是一条线索。 · Comparison 比较
+实验室侦探|找出水、淀粉液和食醋。必须取得蓝黑与玫瑰红两种结果。|ik||18|找能使淀粉显色的材料。|换样后再测，原有证据保留。|碘液遇淀粉显蓝黑，紫甘蓝汁遇食醋显红。|不同检测互相补充，能区分外观相似的样品。 · Identification 鉴别
+两个世界|让下层是蓝色的水，上层是金色的油。静置后提交。|wod|stir wait oil|9|哪些液体不相溶？|蓝色素能进入水层。|加水、蓝色素和油，再静置。|植物油与水不相溶，密度较小的油浮在上层。 · Layer 分层
+彩虹高塔|在 A 杯从下到上叠出红糖浆、蓝糖水、清水、金色油。保持界面清晰。|whfo|stir wait|12|先加密度大的液体。|不要搅拌。|依次加红色糖浆、蓝色糖水、清水、植物油。|糖水和水可以互相混合，轻轻铺开的分层只是暂时的。 · Density 密度
+悬浮的宝石|在 A 杯的 3 份水中放入试验球，让它停在水中间。|szw|stir wait|10|先观察球在清水里的位置。|逐步增加已溶的盐。|放入球，加 2 份盐，搅拌。|当球和液体的平均密度相等时，球可以悬浮。 · Buoyancy 浮力
+蓝色水晶|在 A 杯 2 份水中先把蓝晶盐全部溶解，再降温析出恰好 2 份晶体。|m|heat stir cool wait|22|对比冷热时的溶解上限。|加热后能溶解更多。|加热，加入 4 份蓝晶盐，搅拌，冷却。|蓝晶盐模拟硫酸铜。降温会使部分已溶的物质重新析出。 · Crystal 晶体
+熔岩之灯|造出彩色水层和油层，再让气泡带着彩色液滴穿过油层。|wodeabl|wait stir|15|先做出两层液体。|让气体从下层产生。|先加水、红色素和油，再加醋与小苏打液。|气泡带着水滴上升，气体逸出后水滴落下。 · Droplet 液滴
+遗失的标签|分两轮鉴别 6 瓶样品。先查水、醋、小苏打液，再查淀粉液、氯化钙液和盐水。|ikr||28|每轮可用排除法。|第二轮寻找遇碘显色、遇碳酸钠变浑浊的样品。|首轮用紫甘蓝汁，次轮用碘液和碳酸钠液。|组合不同检测就能建立鉴别流程。 · Analysis 分析
+海岛求生|从 A 杯模拟海水分别收集沙子、3 份冷凝水和 2 份盐晶。||filter dist ev wait|22|蒸发掉的水去了哪里？|把蒸汽收集起来。|先过滤，再蒸馏三次。|把水变成蒸汽再冷凝收集，盐留在原杯。实验产物不可饮用。 · Distillation 蒸馏
+最后一只气球|只用 15 金币让气球达到 6 格。比较两种酸液的效果。|ablw|bag|15|两种酸液的模拟浓度不同。|1 份柠檬汁可与 2 份小苏打液反应。|接气球，加 1 份柠檬汁、1 份食醋和 3 份小苏打液。|考虑每份材料的效果，单价较高的材料可能更省。 · Efficiency 效率
+彩色保险箱|A 呈玫瑰红，B 气球充到 4 格，C 生成 2 份白色沉淀。|kabcrl|bag filter|25|三个锁分别看颜色、气体和固体。|气球先连接，沉淀留在杯中。|A 加紫甘蓝汁和醋，B 接气球加柠檬汁和 2 份小苏打液，C 加氯化钙液和碳酸钠液各 2 份。|颜色、气体和固体都是观察证据。 · Observation 观察
+重启研究站|A 收集沙和 2 份冷凝水，留下 2 份盐晶。B 活塞升到 6 格，液体还要呈玫瑰红。|alkbw|filter dist lift ev stir wait|30|让产气和变色共用一杯。|先接活塞，产气后还要剩余酸。|A 过滤并蒸馏两次。B 接活塞，加 2 份柠檬汁与 3 份小苏打液，再用紫甘蓝汁检验。|把反应剩余物用于下一项任务，就能节省材料。 · Resource 资源`.split('\n').map(x=>x.split('|'))]
+
+
+const min=Math.min,max=Math.max
+function cup(data={}){
+ return Object.assign(Object.fromEntries(keys.map(k=>[k,0])),{ds:0,du:0,dm:0,cs:0,cm:0,snow:0,net:0,sand:0,oil:0,dist:0,gas:0,held:0,peak:0,stack:'',lost:0},data)
+}
+function newGame(n,round=0){
+ let cups=[cup(),cup(),cup()], [A,B,C]=cups, set=Object.assign
+ if(n==1){A.s=2;B.p=2;C.k=4}
+ if(n==2)for(let c of [A,B])set(c,{w:3,u:3})
+ if(n==3||n==23)A.w=3
+ if(n==4)set(A,{s:2,w:3,ds:2})
+ if(n==5)set(A,{p:2,s:2})
+ if(n==6||n==10)for(let c of n==6?[A,B]:cups)set(c,{k:1,w:2})
+ if(n==8){set(A,{k:1,a:2});set(B,{k:1,w:2})}
+ if(n==13)A.a=B.a=2
+ if(n==18)set(A,{p:1,o:1,s:1,w:3,ds:1})
+ if(n==24)A.w=2
+ if(n==27||n==30)set(A,{p:1,w:n==27?3:2,s:2,ds:2})
+ const ids=[...(unknown[n]?.[round]||'')]
+ for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ let g={n,round,cups,ids,paid:[],cost:0,logs:[],proof:[[],[],[]],claims:['','','']}
+ ids.forEach((id,i)=>sample(g,i));return g
+}
+function sample(g,i){let c=g.cups[i]=cup(),id=g.ids[i];if(id=='S')Object.assign(c,{w:2,s:1,ds:1});else c[id]=2}
+function vol(c){return keys.reduce((v,k)=>v+('spumzo'.includes(k)?0:c[k]),0)}
+function balance(c){return c.a+2*c.l-c.b-2*c.r}
+function hue(c){
+ if(c.i&&c.t)return ['蓝黑','#252167']
+ if(c.i)return ['棕黄','#c47921']
+ if(c.k)return balance(c)>0?['玫瑰红','#ff2261']:balance(c)<0?['蓝绿','#00e5b0']:['紫蓝','#9141ff']
+ if(c.v)return balance(c)<0?['红棕','#c44c22']:['金黄','#ffb715']
+ if(c.d&&c.e||c.mixed&&c.h&&c.f)return ['紫色','#995bfd']
+ if(c.dm||c.d||c.f)return ['宝蓝','#078dff']
+ if(c.e||c.h)return ['红色','#ff366c']
+ if(c.snow&&!c.rest||c.p&&c.stir)return ['浑浊','#d3e5f5']
+ return [vol(c)?'无色':c.o?'金色':'','#55caff']
+}
+function position(c){return !c.z?'':!vol(c)?'杯底':c.ds*3==vol(c)*2?'悬浮':c.ds*3>vol(c)*2?'上浮':'下沉'}
+function solid(c){return c.s-c.ds+c.u-c.du+c.m-c.dm+c.p+c.snow}
+function dissolve(c,step=99){
+ for(let k of 'sum'){
+ let old=c['d'+k],x=min(c[k],old+step,vol(c)*(k=='u'||k=='m'&&c.hot?2:1))
+ c['d'+k]=x
+ if(k!='u')c['c'+k]=min(c[k]-x,max(0,c['c'+k]+old-x))
+ }if(c.hot&&c.m&&c.dm==c.m)c.full=c.m
+}
+function info(c){
+ let a=[],v=vol(c)
+ if(v)a.push(hue(c)[0]+'液 '+v+' 份')
+ if(c.o)a.push('油层 '+c.o)
+ if(v&&c.s)a.push('已溶盐 '+c.ds+'/'+c.s)
+ if(c.u)a.push('已溶糖 '+c.du+'/'+c.u)
+ if(c.m)a.push('已溶蓝晶盐 '+c.dm+'/'+c.m)
+ if(c.cs+c.cm)a.push('析晶 '+(c.cs+c.cm))
+ if(c.s-c.ds-c.cs)a.push('盐粒 '+(c.s-c.ds-c.cs))
+ if(c.p)a.push('沙 '+c.p)
+ if(c.gas)a.push('产气 '+c.gas+' 格')
+ if(c.device)a.push((c.device=='lift'?'活塞 ':'气球 ')+c.held+' 格')
+ if(c.peak)a.push('峰值 '+c.peak)
+ if(c.snow)a.push((c.rest?'杯底沉淀 ':'白色沉淀 ')+c.snow)
+ if(c.sand)a.push('收集沙 '+c.sand)
+ if(c.net)a.push('滤纸沉淀 '+c.net)
+ if(c.lost)a.push('滤纸颗粒 '+c.lost)
+ if(c.dist)a.push('冷凝水 '+c.dist)
+ if(c.oil)a.push('分出油 '+c.oil)
+ if(c.z)a.push('球'+position(c))
+ if(c.hot)a.push('加热中')
+ if(c.stack.length>1&&!c.mixed)a.push(c.stack.length+(c.o?1:0)+' 层')
+ return a.join(' · ')||'空杯'
+}
+function price(g,k,x=1){return mat[k]?mat[k].cost*x:g.paid.includes(k)?0:tool[k].cost}
+function allowed(c,k){
+ let items=keys.filter(j=>(j==k||c[j])&&j!='w')
+ return ['supo','sz','m','abklq','abvl','abldeqo','cr','rk','ck','it','ia','ib','ic','is','rt','rs','kt','ks','hfo','crs','crp','ab','de','op','ik'].some(group=>items.every(j=>group.includes(j)))&&!(items.includes('i')&&items.includes('k'))
+}
+function act(g,i,k,x=1,limit=false,target=-1){
+ let c=g.cups[i],v=vol(c),fee=price(g,k,x),name=mat[k]?mat[k].name+' × '+x:tool[k].name,fx=k,extra=0,msg=''
+ if(limit&&g.cost+fee>+levels[g.n][4])return '预算不足，可重开本关或切到探索模式。'
+ if(mat[k]){
+ if(g.ids.length&&c.test)return '请先点「换样」，上次的检测记录会保留。'
+ if(!allowed(c,k))return '该组合未收录，请换一只杯子。'
+ if(v+c.o+('psumz'.includes(k)?0:x)>12||c[k]+x>12)return '已超出容量，请减量或换杯。'
+ if(k=='z'&&c.z+x>1)return '每杯最多一颗球。'
+ c[k]+=x;c.rest=false;c.stir=false
+ if('hfw'.includes(k)&&c.stack.at(-1)!=k){
+ if(c.o||c.stack.length&&'hfw'.indexOf(c.stack.at(-1))>'hfw'.indexOf(k))c.mixed=true
+ c.stack+=k}
+ if(c.k&&balance(c))c.changed=true
+ let gas=2*min(c.a+2*c.l,c.b)
+ extra=gas-c.gas;c.gas=gas
+ if(extra){
+ if(c.device)c.held+=extra
+ if(c.q)c.peak=max(c.peak,5*(vol(c)+c.o)+15*extra)
+ if(c.peak>100)g.spill=true
+ c.lava=!!(c.o&&(c.e||c.d)&&c.w)
+ fx='bubble';msg='新增 '+extra+' 格气体，'+(c.device?'已收集。':'已逸散。')
+ }
+ if(min(c.c,c.r)>c.snow+c.net){c.snow=min(c.c,c.r)-c.net;msg='液体里出现了白色颗粒。';fx='snow'}
+ if(g.ids.length){
+ c.test=k;msg=mat[k].name+' → '+(k=='r'?(c.snow?'白色沉淀':'未见沉淀'):k=='w'?'无明显变化':hue(c)[0])
+ if(!g.proof[i].includes(msg))g.proof[i].push(msg)
+ }
+ }else switch(k){
+ case 'clear':if(g.ids.length){sample(g,i);name='换样'}else g.cups[i]=cup()
+ c=g.cups[i];break
+ case 'stir':if(!v)return '先加入液体。';c.stir=true;c.mixed=true;c.rest=false;dissolve(c);break
+ case 'wait':g.cups.forEach(y=>{y.rest=true;y.stir=false;dissolve(y)});msg='三杯一起静置，时间已快进。';break
+ case 'ev':case 'dist':
+ if(!c.w||keys.some(y=>c[y]&&!'wsump'.includes(y)))return '仅支持水、盐、糖、沙和蓝晶盐。'
+ if(k=='dist')c.dist++
+ c.w--;dissolve(c,0);break
+ case 'heat':if(!c.w||keys.some(y=>c[y]&&!'wsum'.includes(y)))return '只模拟水、盐、糖和蓝晶盐的加热。';c.hot=true;dissolve(c);break
+ case 'cool':if(!c.hot)return '这杯已经是室温。';c.hot=false;dissolve(c);break
+ case 'paper':if(!v)return '先在杯中取液体。';g.paper=!!(c.i&&!c.t);msg=g.paper?'纸上出现了蓝黑色字母！':'没有看清字迹。';break
+ case 'filter':
+ if(!v)return '杯子里还没有液体。'
+ if(c.o)return '先分出上层的油。'
+ if(c.snow==2&&c.rest)c.settled=true
+ c.sand+=c.p;c.p=0;c.net+=c.snow;c.snow=0;c.lost+=c.s-c.ds+c.m-c.dm+c.u-c.du;c.s=c.ds;c.m=c.dm;c.u=c.du;c.cs=c.cm=0
+ msg='滤纸收集 '+(c.sand+c.net+c.lost)+' 份固体，滤液留在杯中。';break
+ case 'bag':case 'lift':if(c.device)return '已经接好装置。';c.device=k;break
+ case 'oil':if(!c.o||!v)return '需要同时有水层与油层。';c.oil+=c.o;c.o=0;c.lava=false;break
+ case 'pour':{
+ if(target==i||!g.cups[target])return '请选另一杯。'
+ if(c.device||c.hot||c.gas||c.snow||c.net||c.dist||c.oil||c.lost||c.sand)return '仅支持转移未接装置、未加热、未产气或分离的样品。'
+ if(!v&&!solid(c)&&!c.o)return '这是空杯。'
+ let test=structuredClone(g)
+ for(let j of keys)if(c[j]){let r=act(test,target,j,c[j]);if(typeof r=='string')return r}
+ let to=test.cups[target]
+ for(let j of 'sum')to['d'+j]+=c['d'+j]
+ dissolve(to,0);g.cups[target]=to;g.cups[i]=cup();c=to;name+=' → '+ABC[target];break}
+ }
+ g.cost+=fee;if(!mat[k]&&!g.paid.includes(k))g.paid.push(k)
+ let result=g.ids.length?msg||'新样品':info(c)
+ g.logs.unshift([ABC[i],name,result,fee])
+ return {msg,fx,extra,result}
+}
+function evidence(g){
+ let p=g.proof.flat().join(' ')
+ if(g.n==20)return p.includes('蓝黑')&&p.includes('玫瑰红')
+ if(g.n==26&&g.round){
+ let possible=[...g.ids].map((id,i)=>g.proof[i].join(' '))
+ return possible.filter(t=>t.includes('蓝黑')||t.includes('白色沉淀')||t.includes('未见沉淀')&&t.includes('棕黄')).length>=2||possible.some(t=>t.includes('蓝黑'))&&possible.filter(t=>t.includes('未见沉淀')).length>=2||possible.some(t=>t.includes('白色沉淀'))&&possible.filter(t=>t.includes('棕黄')).length>=2
+ }
+ let tests=g.proof.map(p=>p.join(' ')).filter(t=>t.includes(g.n==19?'碳酸钠液':'紫甘蓝汁'))
+ return tests.length>=2
+}
+function goals(g){
+ let [A,B,C]=g.cups,any=f=>g.cups.some(f),red=c=>hue(c)[0]=='玫瑰红',green=c=>hue(c)[0]=='蓝绿',gas=(c,n,k='bag')=>c.device==k&&c.held==n
+ if(g.ids.length)return [['检测证据充分',evidence(g)],['完成三杯贴标',g.claims.every(Boolean)]]
+ return [[],
+ [['A 杯保留 2 份盐',A.s==2],['盐粒全部溶解',A.ds==2]],
+ [['两杯糖量相同',A.u==3&&B.u==3],['只一杯完全溶解',(A.du==3)!=(B.du==3)]],
+ [['溶入 3 份盐',A.ds==3],['剩余 1 份盐粒',A.s-A.ds==1]],
+ [['水已蒸干',!A.w],['盐晶 2 份',A.cs==2]],
+ [['滤纸上的纯沙 2 份',A.sand==2&&!A.lost],['干盐晶 2 份',A.cs==2&&!vol(A)&&!A.o]],
+ [['玫瑰红',red(A)||red(B)],['蓝绿色',green(A)||green(B)]],[],
+ [['A 保留原样液',A.k&&A.a>=2],['两杯同为紫蓝',hue(A)[0]=='紫蓝'&&hue(B)[0]=='紫蓝']],
+ [['显出隐藏字母',g.paper]],
+ [['A 玫瑰红',red(A)],['B 变色后恢复',B.changed&&hue(B)[0]=='紫蓝'],['C 蓝绿',green(C)]],
+ [['同杯产气 ≥ 2 格',any(c=>c.gas>=2)]],[['气球 4 格',any(c=>gas(c,4))]],
+ [['两杯各产气 4 格',A.gas==4&&B.gas==4],['B 多用 1 份',B.b==A.b+1]],
+ [['峰值 80～90 格',A.peak>=80&&A.peak<=90],['没有溢出',!g.spill]],
+ [['活塞第 6 格',any(c=>gas(c,6,'lift'))]],
+ [['白色沉淀 ≥ 1 份',any(c=>c.snow>=1)]],
+ [['观察沉降',any(c=>c.snow&&c.rest||c.settled)],['沉降后收集 2 份',any(c=>c.settled&&c.net==2&&!c.snow)]],
+ [['收集油和沙',A.sand==1&&A.oil==1],['滤液保留水和盐',A.w==3&&A.ds==1]],[],[],
+ [['静置后上油下蓝',any(c=>c.rest&&c.o&&c.w&&c.d)]],
+ [['四层齐全',A.h&&A.f&&A.w&&A.o],['顺序正确且未混合',A.stack=='hfw'&&!A.mixed]],
+ [['3 份水、1 颗球',A.w==3&&A.z==1],['球停在中间',position(A)=='悬浮']],
+ [['室温下保留 2 份水',!A.hot&&A.w==2],['完全溶解后析晶 2 份',A.full==4&&A.cm==2&&A.m==4]],
+ [['彩色液滴随气泡升降',any(c=>c.lava&&c.o)]],[],
+ [['收集沙粒',A.sand==1],['冷凝水 3 份',A.dist==3],['盐晶 2 份',A.cs==2]],
+ [['气球 6 格',any(c=>gas(c,6))],['用量 ≤ 15 金币',g.cost<=15]],
+ [['A 玫瑰红',red(A)],['B 气球 4 格',gas(B,4)],['C 沉淀 2 份',C.snow==2]],
+ [['A 沙和 2 份冷凝水',A.sand==1&&A.dist==2],['A 盐晶 2 份',A.cs==2],['B 活塞 6 格',gas(B,6,'lift')],['B 玫瑰红',red(B)]]
+ ][g.n]
+}
+function pass(g){return !!g.n&&goals(g).every(x=>x[1])&&g.ids.every((id,i)=>id==g.claims[i])}
+
+
+const paths={
+map:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+free:'M9 3h6m-5 0v7l-6 10q-1 2 2 2h12q3 0 2-2l-6-10V3 M8 15h8',
+team:'M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M1 21q0-6 7-6t7 6M16 4q7 4 0 8M18 15q5 1 5 6',
+book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 4q8 8 0 16',mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6',
+full:'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6',zoom:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 6 6M7 10h6m-3-3v6',
+reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',undo:'M9 5l-6 6 6 6M3 11h12q6 0 6 8',
+stir:'M6 20 19 3q3-2 2 2L9 21zM4 9Q0 12 5 14m12-4q7 3 0 5',
+wait:'M5 3h14M5 21h14M7 3v4l10 10v4M17 3v4L7 17v4',
+clear:'M3 6h18M9 6V3h6v3M5 6l2 15h10l2-15M10 10v7m4-7v7',
+filter:'M2 4h20L14 14v6l-4 2v-8z',ev:'M2 15q10 14 20 0H2M7 11q-3-3 0-7m5 7q-3-3 0-9m5 9q-3-3 0-7',
+bag:'M12 17C1 16 3 2 12 2s11 14 0 15l2 2h-4zM12 19v3',lift:'M4 6h16M12 6v12M6 18h12M4 11v10h16V11',
+help:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M9 9a3 3 0 1 1 4 3q-1 1-1 2m0 3v.2',
+hint:'M9 18v-2a7 7 0 1 1 6 0v2zM10 21h4',log:'M5 6h16M5 12h16M5 18h16M2 6h.1M2 12h.1M2 18h.1',
+drop:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2z'
+}
+function icon(k){return `<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]||paths.drop}"/></svg>`}
+function bottle(k){
+ let col=mat[k].col,dry='spum'.includes(k)
+ return `<svg width="62" height="68" viewBox="0 0 64 74" aria-hidden="true"><defs><linearGradient id="bt${k}"><stop stop-color="#a5c2dd"/><stop offset=".27" stop-color="#fff"/><stop offset=".72" stop-color="#dfedf9"/><stop offset="1" stop-color="#8eaace"/></linearGradient></defs>
+ <ellipse cx="32" cy="68" rx="22" ry="4" fill="#a7bfd6" opacity=".44"/>
+ ${k=='z'?'<circle cx="32" cy="43" r="24" fill="#ff4d57"/><circle cx="23" cy="32" r="6" fill="white"/>':`<path d="${dry?'M15 18h34v6q5 3 5 10v27q0 7-7 7H17q-7 0-7-7V34q0-7 5-10Z':'M22 12h20v10q0 4 5 6 7 3 7 11v22q0 7-7 7H17q-7 0-7-7V39q0-8 7-11 5-2 5-6Z'}" fill="url(#bt${k})" stroke="#7996b6"/>
+ <path d="M13 39${dry?'L31 32 51 39':'Q22 35 32 39T51 39'}V60Q51 65 46 65H18Q13 65 13 60Z" fill="${col}" stroke="#40658f44"/><path d="M18 35v22" stroke="white" opacity=".63" stroke-width="4" stroke-linecap="round"/><rect x="${dry?11:19}" y="${dry?10:4}" width="${dry?42:26}" height="13" rx="4" fill="#294467"/><path d="M${dry?15:22} ${dry?13:7}h${dry?34:20}" stroke="#fff6" stroke-width="2"/><path d="M35 46h14m-10 5h10m-14 5h14" stroke="#18395b55" stroke-width="2"/>`}</svg>`
+}
+function glass(c,i,fx){
+ let sel=active==i,v=vol(c),units=v+c.o,H=units?min(168,46+units*11):0,top=251-H,col=hue(c)[1],edge=sel?'#bafffa':'#d4ebff',s='',y=251
+ const repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('')
+ const circle=(x,y,r,f,attr='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${attr}/>`
+ function layer(num,color){
+ if(!num)return
+ let h=H*num/units;y-=h
+ s+=`<path d="M38 ${y}h164v${h}q-82 17-164 0Z" fill="${color}" opacity=".88"/><ellipse cx="120" cy="${y}" rx="82" ry="9" fill="${color}" stroke="#ffffffab" stroke-width="1.6"/><ellipse cx="120" cy="${y}" rx="79" ry="7" fill="#ffffff36"><animate attributeName="ry" values="7;5;7" dur="3s" repeatCount="indefinite"/></ellipse>`
+ }
+ if(c.h&&!c.mixed&&c.stack.length>1){for(let k of c.stack)layer(c[k],mat[k].col)}else layer(v,col)
+ let surface=y;layer(c.o,'#ffae16')
+ let pile=max(0,solid(c)-c.cm-c.cs-(c.snow&&!c.rest?c.snow:0))
+ if(pile)s+=repeat(min(300,pile*95),j=>{let x=Math.sin(j*232.6)*72*(.3+j%67/100),yy=251-(1-Math.abs(x)/84)*(14+min(30,pile*7))*(j*.393%1)+4*Math.sin(j*7)
+ return circle(120+x,yy,1.7+j%3*.32,c.m?'#3fbaff':c.p&&j%4?'#ffbc62':j%4?'#effaff':'#b0d6ff',c.stir&&c.p?'class="rise" style="--dy:-56px;--delay:-'+(j%23)/12+'s"':'')})
+ if(c.cm||c.cs)s+='<g class="grow">'+repeat(15,j=>`<path transform="translate(${51+j*9} 251) scale(1 ${.5+Math.sin(45*j)*.35})" d="M-8 0L-6-38 1-57 9-42 8 0Z" fill="${c.cm?'#1683ff':'#d8edff'}" stroke="white"/><path transform="translate(${51+j*9} 251) scale(1 ${.5+Math.sin(45*j)*.35})" d="M0 0L1-57 9-42 8 0" fill="${c.cm?'#44ebff':'white'}"/>`)+'</g>'
+ if(c.snow&&!c.rest)s+=repeat(78,j=>circle(120+75*Math.sin(j*23),surface+8+(j*.387%1)*(244-surface),1+j%3,'#fff9'))
+ if(c.z)s+=circle(120,position(c)=='上浮'?surface:position(c)=='悬浮'?(surface+250)/2:237,14,'#ff5746','stroke="#ffdb93" stroke-width="2"')
+ if(v)s+=repeat(9,j=>circle(120+73*Math.sin(j*23),248,1+j%3,'#ffffff30',`class="rise" stroke="#ffffff83" style="--dy:-${H-7}px;--dur:6s;--delay:-${j*.8}s"`))
+ if(fx=='bubble'||c.lava)s+=`<g class="${c.lava?'':'fade'}" style="animation-duration:4s">`+repeat(35,j=>circle(120+72*Math.sin(33*j),248,c.lava&&j%4==0?7:2+j%4,c.lava&&j%4==0?col:'#ffffff40',`class="rise" stroke="#fff" style="--dy:-${H-8}px;--dur:${.65+j%8*.12}s;--delay:-${j*.117}s"`))+'</g>'
+ if(c.peak&&fx=='bubble')s+='<g class="fade" style="animation-duration:5s">'+repeat(130,j=>circle(120+74*Math.sin(j*31.7),top-(j*.739%1)*max(6,min(175,1.77*c.peak)-H),4+j%4,'#edffffda','stroke="white"'))+'</g>'
+ if(fx=='stir')s+='<g class="fade"><path class="stir" d="M119 235L169 41" stroke="#d3f8ffcb" stroke-width="8" stroke-linecap="round"/></g>'
+ if(fx&&mat[fx])s+=repeat(5,j=>circle(120+Math.sin(j)*7,42,4,mat[fx].col,`class="drop" stroke="#fff9" style="--dy:${top-40}px;animation-direction:normal;animation-delay:${.04*j}s"`))
+ if(c.hot||['ev','dist'].includes(fx))s+=`<g class="${c.hot?'':'fade'}">`+repeat(8,j=>circle(120+Math.sin(j*11)*46,71,7,'#ffffff33',`class="rise" style="--dy:-68px;--delay:-${j*.24}s"`))+'</g>'
+ if(c.device){s+='<rect x="30" y="65" width="180" height="15" rx="6" fill="#35567a" stroke="#ceeaff"/>'
+ if(c.device=='bag'){let r=min(31,10+3.5*c.held);s+=`<ellipse cx="120" cy="${65-r}" rx="${r*.85}" ry="${r}" fill="#ff4280" stroke="#ffb5de"/><ellipse cx="${120-r*.3}" cy="${65-1.4*r}" rx="${r*.16}" ry="${r*.25}" fill="#fff9"/>`}
+ else s+=`<rect x="114" y="${54-min(48,c.held*7)}" width="12" height="${12+min(48,c.held*7)}" fill="#b2e2fc"/><rect x="77" y="${50-min(48,c.held*7)}" width="86" height="11" rx="3" fill="#ffbc48"/>`}
+ return `<svg class="glass" viewBox="0 0 240 299" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
+ <linearGradient id="glass${i}"><stop stop-color="#fff" stop-opacity=".38"/><stop offset=".1" stop-color="#b7dfff" stop-opacity=".06"/><stop offset=".42" stop-color="#fff" stop-opacity=".03"/><stop offset=".9" stop-color="#87c8ff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".48"/></linearGradient>
+ <radialGradient id="halo${i}"><stop stop-color="${units?col:'#67dbff'}" stop-opacity=".26"/><stop offset="1" stop-color="#101e41" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="120" cy="173" rx="133" ry="130" fill="url(#halo${i})"/><ellipse cx="120" cy="276" rx="111" ry="14" fill="#0e1a37ad"/>
+ ${sel?'<ellipse cx="120" cy="270" rx="109" ry="18" fill="#17e9b729" stroke="#53fadd" stroke-width="2.5"/><ellipse cx="120" cy="270" rx="100" ry="14" fill="none" stroke="#64ffe980"/>':''}
+ <path d="M33 75V252C33 272 207 272 207 252V75" stroke="${edge}" stroke-width="2" fill="url(#glass${i})"/>
+ ${s}
+ <path d="M33 75L20 65Q12 58 67 65Q145 59 204 70" stroke="${edge}" fill="#b5e9ff20" stroke-width="2"/>
+ <ellipse cx="120" cy="74" rx="88" ry="10" stroke="${edge}" stroke-width="2" fill="#a9deff1f"/><ellipse cx="120" cy="74" rx="83" ry="7" stroke="#ffffff77" fill="none"/>
+ <path d="M47 91V243" stroke="#fff4" stroke-width="11" stroke-linecap="round"/><path d="M196 89V246M57 98V216" stroke="#fff6" stroke-width="3" stroke-linecap="round"/>
+ <path d="M38 251C42 266 198 266 202 251" stroke="#fffb" stroke-width="3" fill="none"/>
+ ${repeat(11,j=>`<path d="M201 ${95+14*j}h${j%2?-13:-22}" stroke="#ffffffc9" stroke-width="1.7"/>`)}
+ </svg>`
+}
+let audio
+function sound(kind,num=1){
+ if(!prefs.volume||!window.AudioContext)return
+ try{let a=audio??=new AudioContext();if(a.state=='suspended')a.resume()
+ function tone(f,t,len,offset,amp){let o=a.createOscillator(),g=a.createGain(),at=a.currentTime+offset
+ o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(t,at+len);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(amp*prefs.volume/100,at+.005);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(a.destination);o.start(at);o.stop(at+len+.01)}
+ if(kind=='bubble')for(let j=0;j<min(36,num*7);j++){let f=220+Math.random()*700;tone(f,f*2,.12,j*.06,.08)}
+ else if(kind=='win'){tone(880,880,.62,0,.15);tone(1320,1320,.69,.075,.07)}
+ else if(kind=='stir')for(let i=0;i<6;i++)tone(1800+i*73,1550,.12,i*.1,.06)
+ else if(mat[kind]&&!'psumz'.includes(kind))for(let i=0;i<num;i++)tone(450+80*i,1200,.17,.081*i,.13)
+ else{tone(1210,1190,.22,0,.08);tone(2380,2310,.09,.016,.03)}
+ }catch{}
+}
+
+
+const $=id=>document.getElementById(id),modal=$('modal'),put=(id,html)=>$(id).innerHTML=html,pad=n=>String(n).padStart(2,'0')
+let prefs={volume:55,done:{},scores:{},finds:{},recent:1},g,active=0,dose=1,ranked=false,team=0,undo=[],timer,hints=0,zoom=false
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('chemica1')||'{}'))}catch{}
+function save(){try{localStorage.setItem('chemica1',JSON.stringify(prefs))}catch{}}
+function btn(action,title,cls='',ic='',tip=''){return `<button data-do="${action}" class="${cls}" ${tip?'title="'+tip+'" aria-label="'+tip+'"':''}>${ic?icon(ic):''}${title}</button>`}
+function notice(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('note').hidden=true,2950)}
+function popup(title,content){put('modal',`<div class="row between"><h2>${title}</h2>${btn('close','✕','sq','','关闭')}</div>${content}`);if(!modal.open)modal.showModal();modal.scrollTop=0}
+function start(n,challenge=false,t=0){
+ modal.close();g=newGame(n);ranked=challenge&&!!n;team=t;active=0;dose=1;undo=[];hints=0;zoom=false
+ if(n){prefs.recent=n;save()}render();window.scrollTo(0,0)
+}
+function read(i){
+ let c=g.cups[i]
+ return g.ids.length?c.test?g.proof[i].find(p=>p.startsWith(mat[c.test].name)):'无色样品':info(c)
+}
+function render(fx='',msg=''){
+ let n=g.n,L=levels[n],budget=+L[4],myst=g.ids.length,checked=goals(g),free=!n
+ put('nav',btn('map','探索闯关',n&&!team?'on':'','map')+btn('free','自由实验',free?'on':'','free')+btn('team','小组竞赛',team?'on':'','team'))
+ put('right',btn('book','<span>发现手册</span>','plain','book','发现手册')+btn('sound','','sq',prefs.volume?'sound':'mute','音效设置')+btn('full','','sq','full','全屏')+btn('help','','sq','help','玩法说明'))
+ put('mode',free?btn('map','选择关卡','on'):btn('practice','免费探索',ranked?'':'on')+btn('challenge',team?'第 '+team+' 组':'正式挑战',ranked?'on':''))
+ put('controls',btn('zoom','',zoom?'sq on':'sq','zoom','放大观察')+btn('undo','','sq','undo','撤销上一步')+btn('reset','重开','','reset'))
+ document.querySelector('[data-do=undo]').disabled=!undo.length||ranked
+ $('scene').className=zoom?'zoom':''
+ put('scene',g.cups.map((c,i)=>`<button data-do="cup:${i}" class="${i==active?'active':''}" aria-pressed="${i==active}" aria-label="${ABC[i]} 杯" title="${read(i)}">${glass(c,i,i==active?fx:'')}<span class="cupname">${ABC[i]} 杯</span><span class="brief">${read(i)}</span></button>`).join('')+(g.paper?'<div class="paper">DISCOVER</div>':''))
+ $('read').textContent=(!g.logs.length&&n==1?'点击下方的清水，给 A 杯加水。':(msg?msg+' ':'')+ABC[active]+' 杯 · '+read(active))
+ put('task',`<div class="row between"><span class="tag"><b>${free?'LAB':pad(n)+' / 30'}</b>${free?'自主探究':chapters[Math.floor((n-1)/5)]}</span>${btn('map','选关 ›','plain')}</div><h1>${L[0]}${n==26?' · '+(g.round+1)+'/2':''}</h1><p>${L[1]}</p>
+ <div class="checks">${checked.map(([t,ok])=>`<div class="row tick ${ok?'done':''}"><i>${ok?'✓':''}</i>${t}</div>`).join('')}</div>${myst?btn('labels','检测记录与贴标','on','log'):''}
+ ${free?'<div class="card"><b>试试这些组合</b><p>紫甘蓝汁与食醋<br>碘液与淀粉液<br>碳酸钠液与氯化钙液<br>食醋与小苏打液</p></div>':''}`)
+ put('bottom',free?btn('logs','查看实验记录','primary','log'):`<div class="row between"><small>${ranked?'已花费 / 预算':'参考花费 · 探索不扣分'}</small><span class="cost">${g.cost}${ranked?' / '+budget:''}</span></div><div class="meter"><div style="width:${min(100,100*g.cost/budget)}%"></div></div><div class="row">${btn('hint','提示','','hint')}${btn('submit',n==26&&!g.round?'提交首轮':'验证结果','primary fill')}</div>`)
+ put('shelf','材料架 <small>→ '+ABC[active]+' 杯</small>')
+ put('dose',L[2]?'<small>每次加</small>'+[1,2,3,4].map(x=>btn('dose:'+x,x+' 份',x==dose?'on':'')).join(''):'')
+ put('items',[...L[2]].map(k=>`<button draggable="true" data-do="use:${k}" aria-label="${mat[k].name}" title="${mat[k].en} · 每份 ${mat[k].cost} 金币">${bottle(k)}<span class="cost">${mat[k].cost*dose}</span>${mat[k].name}</button>`).join('')||'<div class="card">材料已装入杯中。选择一只杯子，再使用实验工具。</div>')
+ put('tools',[...new Set([...L[3].split(' ').filter(Boolean),'clear'])].map(k=>btn('use:'+k,(k=='clear'&&myst?'换样':tool[k].name)+(price(g,k)?'<small>'+price(g,k)+'</small>':''),'',k)).join('')+btn('logs','记录 '+g.logs.length,'','log'))
+}
+function use(k,target){
+ if(k=='pour'&&target==null)return popup('转移 '+ABC[active]+' 杯','<p>整杯倒入哪只杯子？</p><div class="row">'+[0,1,2].filter(x=>x!=active).map(x=>btn('pour:'+x,ABC[x]+' 杯','primary')).join('')+'</div>')
+ let prev=structuredClone(g),r=act(g,active,k,k=='z'?1:dose,ranked,target)
+ if(typeof r=='string')return notice(r)
+ if(!ranked){undo.push(prev);if(undo.length>40)undo.shift()}
+ if(target!=null)active=target
+ let c=g.cups[active]
+ if(!g.ids.length){
+ let tags=[[c.ds,'食盐溶解'],[c.gas,'气泡生成'],[c.k&&c.changed,'指示剂变色'],[c.snow,'白色沉淀'],[c.o&&vol(c),'油水分层'],[c.i&&c.t,'淀粉显色'],[c.cs+c.cm,'晶体析出'],[c.dist,'冷凝水'],[position(c)=='悬浮','小球悬浮'],[c.lava,'液滴升降'],[c.v&&balance(c)<0,'姜黄变色']]
+ for(let [yes,name] of tags)if(yes&&!prefs.finds[name]){
+ prefs.finds[name]=g.logs.filter(a=>a[0]==ABC[active]).slice(0,8).reverse().map(a=>a[1]).join(' → ')+'<br>'+info(c)
+ notice('新发现 · '+name+'，已记入手册');save()
+ }}
+ if(g.spill&&g.n==14)notice('泡沫溢出了！请重开本关。')
+ sound(r.fx,r.extra||dose);render(r.fx,g.ids.length?'':r.msg)
+}
+function map(){
+ popup('探索闯关 · '+Object.keys(prefs.done).length+' / 30',chapters.map((ch,j)=>'<h3>'+pad(j+1)+'　'+ch+'</h3><div class="maps">'+levels.slice(1+j*5,6+j*5).map((l,i)=>{let n=j*5+i+1;return btn('level:'+n,'<b>'+pad(n)+(prefs.done[n]?' ✓':'')+'</b>'+l[0],g.n==n?'on':'')}).join('')+'</div>').join(''))
+}
+function labels(){
+ let options=[...new Set(unknown[g.n][g.round])]
+ popup('根据实验记录贴标签','<p>取新样品可点「换样」。保留已获得的证据，再测试另一种试剂。</p>'+g.claims.map((id,i)=>`<div class="card"><div class="row between"><b>${ABC[i]} 杯</b><select aria-label="${ABC[i]} 杯标签" data-label="${i}"><option value="">选择标签</option>${options.map(k=>'<option value="'+k+'" '+(id==k?'selected':'')+'>'+(k=='S'?'盐水':mat[k].name)+'</option>').join('')}</select></div>${g.proof[i].join('　')||'尚未检测'}</div>`).join('')+btn('close','保存标签','primary'))
+}
+function logs(){popup('实验记录 · '+g.logs.length+' 步','<p>按最新操作排列。材料按份计费，工具只算首次使用。</p>'+g.logs.map(([i,a,r,p],j)=>`<div class="card"><b>${g.logs.length-j}.　${i} 杯 · ${a}</b>　<span class="cost">${p}</span><br>${r}</div>`).join(''))}
+function teams(){
+ let n=g.n||prefs.recent
+ popup('小组竞赛 · 第 '+pad(n)+' 关','<p>同一设备轮流挑战。可由三人分别操作、观察和解释证据。选组后从当前关卡的起点开始。</p><div class="row wrap">'+Array.from({length:16},(_,i)=>btn('group:'+(i+1),'第 '+(i+1)+' 组',i+1==team?'on':'')).join('')+'</div><h3>本关最佳成绩</h3>'+Object.entries(prefs.scores[n]||{}).sort((a,b)=>b[1]-a[1]).map(([t,s])=>'<div class="card row between">第 '+t+' 组 <b>'+s+' 分</b></div>').join('')+'<small>只记录本浏览器成绩，换关请先点「探索闯关」。</small>')
+}
+function submit(){
+ if(!pass(g)){
+ if(g.ids.length&&evidence(g)&&g.claims.every(Boolean))return notice('标签和检测记录不一致，请复查。')
+ return notice('还需要完成：'+goals(g).filter(a=>!a[1]).map(a=>a[0]).join('、'))
+ }
+ if(g.n==26&&!g.round){
+ let old=g;g=newGame(26,1);g.logs=old.logs;g.cost=old.cost;g.paid=old.paid;active=0;undo=[];dose=1;render();return notice('第一轮通过！新样品已放好。')
+ }
+ let n=g.n,L=levels[n],score=750+Math.round(250*max(0,1-g.cost/L[4]))
+ prefs.done[n]=max(prefs.done[n]||1,ranked?score:1)
+ if(team){let board=prefs.scores[n]??={};board[team]=max(board[team]||0,score)}
+ save();sound('win')
+ popup(n==30?'研究站已重启！':'第 '+pad(n)+' 关通过',`<div class="card"><b>${ranked?(team?'第 '+team+' 组 · ':'')+score+' 分':'探索成功'}　·　${g.cost} 金币　·　${g.logs.length} 步</b><p>${L[8]}</p></div><p>${ranked?'达标得 750 分，按预算剩余比例再得最多 250 分。':'进入正式挑战，试试用更少的材料完成。'}</p><div class="row wrap">${btn('logs','回顾实验')}${team?btn('team','换组挑战'):btn('again',ranked?'再挑战':'正式挑战')}${btn(n==30?'map':'next',n==30?'返回地图':'下一关 →','primary')}</div>`)
+}
+function choose(action){
+ let [k,t]=action.split(':'),x=Number(t)
+ switch(k){
+ case 'close':modal.close();render();break
+ case 'free':if(g.n)start(0);break
+ case 'map':map();break
+ case 'level':start(x);break
+ case 'team':teams();break
+ case 'group':start(g.n||prefs.recent,true,x);break
+ case 'practice':if(ranked)start(g.n);break
+ case 'challenge':if(!ranked)start(g.n,true);break
+ case 'again':start(g.n,true,team);break
+ case 'next':start(g.n+1,ranked,team);break
+ case 'reset':start(g.n,ranked,team);break
+ case 'undo':if(undo.length&&!ranked){g=undo.pop();render()}break
+ case 'zoom':zoom=!zoom;render();break
+ case 'cup':active=x;render();sound('tap');break
+ case 'dose':dose=x;render();break
+ case 'use':use(t);break
+ case 'pour':modal.close();use('pour',x);break
+ case 'labels':labels();break
+ case 'logs':logs();break
+ case 'submit':submit();break
+ case 'hint':hints=min(3,hints+1);popup('实验提示 · '+hints+' / 3',levels[g.n].slice(5,5+hints).map(s=>'<p>'+s+'</p>').join('')+btn('close','继续实验','primary')+(hints<3?' '+btn('hint','再提示一点'):''));break
+ case 'book':popup('发现手册','<p>随手记录的现象与通关后发现的规律，保存在这台设备上。</p>'+btn('logs','本轮实验记录','on','log')+'<h3>现象图鉴 · '+Object.keys(prefs.finds).length+' / 11</h3>'+Object.entries(prefs.finds).map(([t,d])=>'<div class="card"><b>'+t+'</b><small>'+d+'</small></div>').join('')+'<h3>科学笔记 · '+Object.keys(prefs.done).length+' / 30</h3>'+Object.entries(prefs.done).map(([n,s])=>'<div class="card"><b>'+pad(n)+' '+levels[n][0]+(s>1?' · '+s+' 分':'')+'</b><br>'+levels[n][8]+'</div>').join(''));break
+ case 'sound':popup('实验音效',`<p>水滴、玻璃碰撞、搅拌和气泡声</p><div class="row"><input class="fill" type="range" min="0" max="100" value="${prefs.volume}" aria-label="音量" id="volume">${btn('silent',prefs.volume?'静音':'开启')}</div>`);break
+ case 'silent':prefs.volume=prefs.volume?0:55;save();sound('w');modal.close();render();break
+ case 'full':if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>notice('当前浏览器不支持全屏。'));else notice('当前浏览器不支持全屏。');break
+ case 'help':popup('实验室指南','<p>① 点烧杯，再点材料。电脑上也能把材料拖到杯子里。份量作用于每次添加，球每次只放一颗。</p><p>② 搅拌只处理选中的杯子。静置会让三杯同时快进，演示充分溶解后的结果。加热或冷却只对收录的体系有效。过滤会自动保留滤液并收集滤渣。</p><p>③ 点击「验证结果」提交。鉴别关需先贴标。探索允许撤销，正式挑战限制预算，不可撤销。切换模式或关卡会重开实验。</p><p>④ 自由实验可转移未处理样品。瓶身颜色用来区分材料，杯中颜色才表示观察结果。模型只覆盖部分组合，份量、反应快慢、刻度、颜色和气体量经过简化，不能据此判断现实中的用量或安全性。</p>'+btn('close','开始观察','primary'));break
+ }}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-do]');if(b)choose(b.dataset.do)})
+document.addEventListener('change',e=>{if(e.target.id=='volume'){prefs.volume=+e.target.value;save();sound('w');render();choose('sound')}if(e.target.dataset.label!=null){g.claims[e.target.dataset.label]=e.target.value;render()}})
+let dragged=''
+$('items').ondragstart=e=>{dragged=e.target.closest('button')?.dataset.do.split(':')[1];e.dataTransfer.setData('text/plain',dragged)}
+$('items').ondragend=()=>dragged=''
+$('scene').ondragover=e=>{if(dragged)e.preventDefault()}
+$('scene').ondrop=e=>{e.preventDefault();let b=e.target.closest('button');if(b&&dragged){active=+b.dataset.do.split(':')[1];use(dragged);dragged=''}}
+let hash=Number(location.hash.slice(1));start(location.hash=='#free'?0:hash>=1&&hash<=30&&Number.isInteger(hash)?hash:prefs.recent)
+</script></body></html>
